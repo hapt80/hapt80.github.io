@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập hàng: AI đọc phiếu, chưa chắc thì hỏi đúng người — Phan Thanh Hà</title>
+<meta name="description" content="Hàng về hôm nay, số lên hôm nay.">
+<meta property="og:title" content="Nhập hàng: AI đọc phiếu, chưa chắc thì hỏi đúng người">
+<meta property="og:description" content="Hàng về hôm nay, số lên hôm nay.">
+<meta property="og:image" content="https://phanthanhha.com/assets/portrait.jpg">
+<meta property="og:url" content="https://phanthanhha.com/kien-thuc/nhap-hang/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://phanthanhha.com/kien-thuc/nhap-hang/">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --ink: #1d1d1f; --muted: #6e6e73; --faint: #86868b; --hair: #d2d2d7;
+    --link: #0066cc; --blue: #0a84ff; --green: #30b455; --red: #ff3b30; --orange: #ff9500; --radius: 28px;
+    --grad: linear-gradient(92deg, #2997ff 0%, #8e6bff 50%, #ff5c8a 100%);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.47; letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  .read { max-width: 700px; margin: 0 auto; }
+  h1, h2, h3, .lead, .state p { text-wrap: balance; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(245, 245, 247, .72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  nav .wrap { height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  nav strong a { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+  nav strong a:hover { text-decoration: none; }
+  nav a.btn { background: var(--ink); color: #fff; padding: 5px 13px; border-radius: 999px; font-weight: 500; }
+  nav a.btn:hover { text-decoration: none; }
+
+  /* article head */
+  .top { text-align: center; padding: 96px 0 0; }
+  .eyebrow { font-size: 17px; font-weight: 600; color: var(--muted); }
+  h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1.02; letter-spacing: -.05em; margin: 12px 0 22px; }
+  h1 span { display: block; }
+  .lead { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.38; font-weight: 600; color: var(--muted); letter-spacing: -.02em; max-width: 30em; margin: 0 auto; }
+  .by { margin-top: 30px; display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .by img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #c7c7cc; }
+  .by b { color: var(--ink); font-weight: 600; display: block; text-align: left; }
+
+  /* prose */
+  .sec { padding: 112px 0 0; }
+  .p { font-size: 21px; line-height: 1.5; font-weight: 500; letter-spacing: -.016em; color: #424245; }
+  .p + .p { margin-top: 22px; }
+  .p b { color: var(--ink); font-weight: 600; }
+  h2 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 700; line-height: 1.06; letter-spacing: -.042em; margin: 8px 0 26px; }
+  h3 { font-size: clamp(23px, 2.6vw, 30px); font-weight: 700; line-height: 1.12; letter-spacing: -.033em; margin: 10px 0 10px; }
+  .k { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .c { font-size: 17px; font-weight: 500; line-height: 1.42; color: var(--muted); }
+  .c b { color: var(--ink); font-weight: 600; }
+  .note { text-align: center; font-size: 12px; color: var(--faint); margin-top: 18px; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 36px; position: relative; overflow: hidden; }
+  .s4 { grid-column: span 4; } .s6 { grid-column: span 6; } .s12 { grid-column: span 12; }
+  .ink { background: #1d1d1f; color: #f5f5f7; }
+  .ink .k, .ink .c { color: #a1a1a6; }
+  .ink .c b { color: #f5f5f7; }
+
+  /* chat */
+  .chat { max-width: 460px; margin: 56px auto 0; background: var(--card); border-radius: 32px; padding: 22px 20px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, .06); }
+  .chat .hd { display: flex; align-items: center; gap: 10px; padding: 0 4px 16px; border-bottom: 1px solid #ececf0; margin-bottom: 16px; }
+  .chat .hd i { width: 34px; height: 34px; border-radius: 50%; background: #0068ff; color: #fff; font-style: normal; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  .chat .hd b { font-size: 15px; letter-spacing: -.015em; display: block; }
+  .chat .hd span { font-size: 12px; color: var(--faint); }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 20px; font-size: 15.5px; line-height: 1.35; font-weight: 500; margin-top: 6px; }
+  .msg.kh { background: #e9e9eb; border-bottom-left-radius: 6px; }
+  .msg.nv { margin-left: auto; background: #0a84ff; color: #fff; border-bottom-right-radius: 6px; width: fit-content; }
+  .msg small { display: block; font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .time { text-align: center; font-size: 11.5px; font-weight: 600; color: var(--faint); margin: 14px 0 4px; }
+
+  /* statement */
+  .state { text-align: center; max-width: 920px; margin: 0 auto; }
+  .state p { font-size: clamp(30px, 4.4vw, 54px); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; color: var(--faint); }
+  .state p b { color: var(--ink); font-weight: 700; }
+
+  /* leaks */
+  .leak { display: flex; flex-direction: column; gap: 30px; }
+  .leak .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--bg); }
+  .ink.leak .ic { background: #2c2c2e; }
+
+  /* report */
+  .rep { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: center; padding: 44px; }
+  .sheet { background: #f5f5f7; border-radius: 22px; padding: 22px 22px 18px; color: var(--ink); }
+  .sheet .t { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .sheet .t b { font-size: 17px; letter-spacing: -.02em; }
+  .sheet .t span { font-size: 12px; font-weight: 600; color: var(--faint); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid #e3e3e8; font-size: 14.5px; font-weight: 500; color: #424245; }
+  .row:first-of-type { border-top: 0; }
+  .row b { font-size: 19px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); }
+  .row b.bad { color: var(--red); }
+  .row b.warn { color: var(--orange); }
+  .row b.ok { color: var(--green); }
+  .quote { margin-top: 10px; background: #fff; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.4; color: #424245; }
+  .quote b { display: block; font-size: 11.5px; color: var(--red); margin-bottom: 3px; }
+
+  .at { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 44px; padding: 30px 36px; }
+  .at span { font-size: 14px; font-weight: 600; color: #86868b; }
+  .at b { font-size: 26px; font-weight: 700; letter-spacing: -.035em; }
+
+  .day { min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+  .day .n { font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -.05em; color: #d2d2d7; }
+  .ink.day .n { color: #48484a; }
+  .day ul { margin-top: 14px; padding-left: 20px; }
+  .day li { font-size: 16px; font-weight: 500; line-height: 1.42; color: var(--muted); margin-top: 6px; }
+  .day li b { color: var(--ink); font-weight: 600; }
+  .ink.day li { color: #a1a1a6; }
+  .ink.day li b { color: #f5f5f7; }
+
+  .night { background: #000; color: #f5f5f7; margin-top: 120px; padding: 112px 0 120px; }
+  .night .eyebrow, .night .p { color: #a1a1a6; }
+  .night .p b { color: #f5f5f7; }
+  .night .card { background: #161617; }
+  .night .k, .night .c { color: #a1a1a6; }
+  .night .c b { color: #f5f5f7; }
+  .night .big { font-size: clamp(40px, 5vw, 60px); font-weight: 700; line-height: 1.02; letter-spacing: -.045em; margin: 14px 0 12px; }
+
+  .end { text-align: center; padding: 140px 0 20px; }
+  .end p { font-size: clamp(40px, 7vw, 84px); font-weight: 700; line-height: 1.04; letter-spacing: -.05em; }
+  .end p span { display: block; width: fit-content; margin: 0 auto; padding-bottom: .08em; }
+  .end a.cta { display: inline-block; margin-top: 34px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500; padding: 13px 26px; border-radius: 999px; }
+  .end a.cta:hover { background: #0077ed; text-decoration: none; }
+  .end small { display: block; margin-top: 16px; font-size: 14px; color: var(--muted); }
+  footer { margin-top: 100px; border-top: 1px solid var(--hair); padding: 22px 0 48px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 860px) {
+    .top { padding-top: 64px; }
+    .sec { padding-top: 80px; }
+    .p { font-size: 19px; }
+    .grid { gap: 12px; }
+    .card { padding: 24px; border-radius: 22px; }
+    .s4, .s6 { grid-column: span 12; }
+    .leak, .day { min-height: 0; gap: 22px; }
+    .rep { grid-template-columns: 1fr; gap: 26px; padding: 24px; }
+    .chat { margin-top: 40px; border-radius: 26px; }
+    .at { gap: 10px 26px; padding: 24px; }
+    .at b { font-size: 21px; }
+    .night { margin-top: 88px; padding: 80px 0 88px; }
+    .end { padding-top: 100px; }
+    footer { margin-top: 72px; flex-direction: column; }
+  }
+  .read h3 { margin-top: 44px; }
+  .read .p + .p { margin-top: 18px; }
+  .read h3 + .p { margin-top: 12px; }
+  .next { display: block; margin-top: 56px; font-size: 17px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong><a href="/">Phan Thanh Hà</a></strong>
+    <a class="btn" href="/#kien-thuc">Kiến thức</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="top">
+      <p class="eyebrow">Kiến thức · Nhập hàng</p>
+      <h1 style="font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.04em">Nhập hàng: AI đọc phiếu, chưa chắc thì hỏi đúng người</h1>
+      <p class="lead">Hàng về hôm nay, số lên hôm nay.</p>
+      <div class="by"><img src="../../assets/portrait.jpg" alt="" width="40" height="40"><span><b>Phan Thanh Hà</b>CEO &amp; Founder, Easymart</span></div>
+    </header>
+
+    <section class="sec" style="padding-top:64px">
+      <div class="read">
+        <p class="p">Tôi có 600 nhà cung cấp, mỗi nhà một kiểu phiếu giao hàng, nhiều nhà vẫn viết tay. Trước đây phải có người gõ lại từng dòng vào phần mềm, rồi dò từng phiếu nhập với từng tờ hoá đơn đỏ.</p>
+            <h3>Nhân viên chỉ đếm hàng và chụp phiếu</h3>
+            <p class="p">AI đọc tờ phiếu, kể cả phiếu viết tay. AI lập phiếu nhập và đối chiếu với hoá đơn đỏ.</p>
+            <p class="p">Chỗ nào không chắc, AI không đoán. Nó nhắn Zalo hỏi đúng người: giá hỏi thu mua, số lượng hỏi siêu thị, hoá đơn hỏi kế toán.</p>
+            <p class="p">Nhân viên không phải gõ lại. Kế toán không phải ngồi dò.</p>
+            <h3>Bạn bắt đầu thế nào</h3>
+            <p class="p">Quy định một việc trước: nhận hàng xong là chụp tờ phiếu ngay tại chỗ.</p>
+            <p class="p">Video một phút: <a href="https://youtu.be/D4UwOUd3u5s">Đặt, nhận, nhập hàng</a>.</p>
+        <a class="next" href="../hang-huy-minh-bach/">Bài tiếp: Hàng huỷ minh bạch: mỗi món một ảnh ›</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 <a href="/">Phan Thanh Hà</a>. Hà Nội, Việt Nam.</span>
+      <span><a href="/#kien-thuc">Tất cả bài kiến thức</a></span>
+    </footer>
+  </div>
+</main>
+<script data-goatcounter="https://phanthanhha.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

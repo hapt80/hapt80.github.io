@@ -114,6 +114,9 @@
   .chips span, .chips a { font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
   .chips a { color: #f5f5f7; }
   .chips a:hover { background: rgba(255, 255, 255, .2); text-decoration: none; }
+  .lk { margin-top: 16px; }
+  .lk a { margin-right: 18px; }
+  .night .lk a { color: #2997ff; }
   .at { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 44px; padding: 30px 36px; }
   .at span { font-size: 14px; font-weight: 600; color: #86868b; }
   .at b { font-size: 26px; font-weight: 700; letter-spacing: -.035em; }
@@ -279,10 +282,9 @@
   <div class="wrap">
     <strong>Phan Thanh Hà</strong>
     <div class="links">
-      <a class="hide" href="#toi">Về tôi</a>
-      <a class="hide" href="#easyerp">EasyERP</a>
-      <a class="hide" href="#tu-duy">Tư duy</a>
+      <a class="hide" href="#easyerp">Phần mềm</a>
       <a class="hide" href="#chia-se">Chia sẻ</a>
+      <a class="hide" href="#kien-thuc">Kiến thức</a>
       <a class="hide" href="https://www.youtube.com/@PhanThanhHa.AIBanLe" target="_blank" rel="noopener">YouTube</a>
       <a class="btn" href="https://www.facebook.com/Hapt80" target="_blank" rel="noopener">Facebook</a>
     </div>
@@ -308,31 +310,18 @@
       <div><b style="white-space:nowrap;font-size:clamp(32px,4vw,52px);line-height:clamp(44px,5.6vw,72px)">1 triệu+</b><span>dòng code, viết cùng AI</span></div>
     </section>
 
-    <section class="sec" id="toi">
+    <section class="mani rv" id="noi-dau">
+      <p><span>Retail is Detail.</span><span class="dim">Detail doesn’t scale.</span><span class="grad">AI does.</span></p>
+    </section>
+
+    <section class="sec" style="padding-top:88px">
       <div class="state rv">
-        <p>Có người giỏi AI hơn tôi, <b>nhưng không làm bán lẻ.</b> Có người làm bán lẻ lâu hơn tôi, <b>nhưng không tự viết phần mềm.</b></p>
-        <p class="win"><span class="grad">Tôi làm cả hai.</span></p>
+        <p>Bán lẻ quá vụn vặt. <b>Tôi biết chuẩn là gì.</b> Nhưng tôi không đủ người để giữ chuẩn.</p>
       </div>
-      <div class="grid" style="margin-top:60px">
-        <div class="card s6 world rv">
-          <div><p class="k">Bán lẻ</p><h3>Hơn mười năm vận hành một chuỗi siêu thị.</h3><p class="c">Tôi tự học và tự xây dựng các quy trình vận hành siêu thị, quản lý hàng hóa cho chuỗi của mình.</p></div>
-          <ul>
-            <li>Hàng hóa<b>15.000+ mã hàng</b></li>
-            <li>Nhà cung cấp<b>600</b></li>
-            <li>Siêu thị lớn nhất<b>800 m²</b></li>
-            <li>Siêu thị nhỏ nhất<b>300 m²</b></li>
-          </ul>
-        </div>
-        <div class="card ink s6 world rv">
-          <div><p class="k">AI</p><h3>Tự xây phần mềm cùng các AI agent.</h3><p class="c">Sau đó tôi tự xây dựng hệ thống EasyERP bằng AI và đưa vào vận hành. Tôi mô tả bằng tiếng Việt, AI viết.</p></div>
-          <ul>
-            <li>Nền tảng<b>Điện tử Viễn thông, Bách Khoa</b></li>
-            <li>Đội làm phần mềm<b>2 người và AI</b></li>
-            <li>Cộng sự<b>Antigravity, Claude, Codex</b></li>
-            <li>Tài liệu<b>660 tài liệu</b></li>
-            <li>Nghiệp vụ<b>289 kịch bản</b></li>
-          </ul>
-        </div>
+      <div class="grid" style="margin-top:52px">
+        <div class="card s4 rv"><p class="k">Nỗi đau chung</p><h3>Đúng. Đủ. Kịp thời.</h3><p class="c">Bán hàng, nhập hàng, xuất huỷ, kiểm kê, chuyển hàng: việc nào cũng phải ghi đúng, đủ, kịp thời thì tồn kho mới đúng. Mà làm cho đúng, cho đủ thì quá khó.</p></div>
+        <div class="card s4 rv"><p class="k">Chuỗi nhỏ</p><h3>Không đủ người giữ chuẩn.</h3><p class="c">Mười siêu thị không thể có đội công nghệ vài chục người, phòng tối ưu vận hành, đội kiểm soát nội bộ, đội phân tích dữ liệu.</p></div>
+        <div class="card ink s4 rv"><p class="k">Lời giải</p><h3><span class="grad">AI là đôi tay thêm.</span></h3><p class="c">Người thì tôi không tuyển thêm được. Nhưng tôi có AI, để giữ chuẩn và để mọi việc <b>minh bạch</b>: ai làm, làm tới đâu, ai duyệt.</p></div>
       </div>
       <div class="shots rv">
         <figure class="shot"><img src="assets/store/quay-hang.jpg" alt="Khách mua sắm trong một siêu thị Easymart" width="960" height="720" loading="lazy"><figcaption>Easymart Goldmark City, ngày khai trương 11/2020</figcaption></figure>
@@ -340,26 +329,14 @@
         <figure class="shot"><img src="assets/store/khai-truong.jpg" alt="Lễ khai trương Easymart Goldmark City" width="960" height="720" loading="lazy"><figcaption>Mặt tiền siêu thị dưới chân chung cư</figcaption></figure>
       </div>
     </section>
-
-    <section class="sec">
-      <div class="state rv">
-        <p><b>Tớ không biết sẽ đến đâu,</b><br class="dk"> nhưng tớ biết phải đi.</p>
-        <cite>Trích bài viết đầu năm 2026, khi tôi nhận ra làn sóng AI Agent</cite>
-      </div>
-      <div class="grid rv" style="margin-top:52px">
-        <div class="card s4"><p class="k">Google</p><p class="big">Tìm.</p><p class="c">Google Search giúp mình <b>tìm</b> thông tin.</p></div>
-        <div class="card s4"><p class="k">ChatGPT</p><p class="big">Hiểu.</p><p class="c">ChatGPT giúp mình <b>hiểu</b> thông tin.</p></div>
-        <div class="card ink s4"><p class="k">AI Agent</p><p class="big"><span class="grad">Làm.</span></p><p class="c">Còn AI Agent thì khác, nó <b>làm</b> luôn. Mình chuyển từ người làm sang người ra quyết định.</p></div>
-      </div>
-    </section>
   </div>
 
   <section class="night" id="easyerp">
     <div class="wrap">
       <div class="head rv">
-        <p class="eyebrow">Thứ tôi đã xây</p>
+        <p class="eyebrow">Phần mềm ERP</p>
         <h2 class="xl"><span class="grad">EasyERP</span></h2>
-        <p class="lead">Một hệ thống cho cả chuỗi siêu thị, vibe code toàn bộ, là phần nối dài của KiotViet. Khoảng 150 người mở máy mỗi ngày để chấm công và báo cáo công việc.</p>
+        <p class="lead">Một hệ thống cho cả chuỗi siêu thị, tôi tự xây cùng AI, là phần nối dài của KiotViet. Trọng tâm là minh bạch: ai làm, làm tới đâu, ai duyệt, bằng chứng đâu.</p>
       </div>
       <div class="grid">
         <div class="card s12 at rv">
@@ -371,6 +348,7 @@
             <p class="k">Giao việc</p>
             <h3>Check-in xong là thấy việc hôm nay.</h3>
             <p class="c">Mỗi người 5–10 đầu việc. Mỗi việc là một danh sách mục: tích chọn, chụp ảnh, điền thông tin. Check-out thì được ghi nhận cho những cố gắng của mình.</p>
+            <p class="c lk"><a href="kien-thuc/giao-viec/">Đọc bài ›</a> <a href="https://youtu.be/p2pBK9oi7rQ" target="_blank" rel="noopener">Video một phút ›</a></p>
           </div>
           <div class="phone" aria-hidden="true">
             <div class="screen">
@@ -389,6 +367,7 @@
             <p class="k">Chấm công và xếp ca</p>
             <h3>Định biên giờ công, không định biên người.</h3>
             <p class="c">Giờ đông khách thì nhiều người, giờ thấp điểm thì ít người. AI đề xuất kho ca, người duyệt.</p>
+            <p class="c lk"><a href="kien-thuc/mot-buoc-chan/">Đọc bài ›</a></p>
           </div>
           <div aria-hidden="true">
             <div class="bars"><i style="height:34%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:38%"></i><i style="height:54%"></i><i style="height:76%"></i><i class="p" style="height:94%"></i><i class="p" style="height:100%"></i><i class="p" style="height:88%"></i><i style="height:60%"></i><i style="height:42%"></i></div>
@@ -400,6 +379,7 @@
           <p class="k">Đặt hàng</p>
           <h3>Agent + App + Người.</h3>
           <p class="c">Đặt hàng có quá nhiều biến số, phần mềm thuần không xuể. Nên mỗi bên làm đúng việc của mình.</p>
+          <p class="c lk"><a href="kien-thuc/dat-hang/">Đọc bài ›</a> <a href="https://youtu.be/D4UwOUd3u5s" target="_blank" rel="noopener">Video một phút ›</a></p>
           <div class="roles">
             <div class="role"><b>AI Agent</b><span>Đọc, đề xuất, giải thích vì sao</span></div><i>+</i>
             <div class="role"><b>App</b><span>Giữ dữ liệu, giữ luật, tạo đơn</span></div><i>+</i>
@@ -411,12 +391,26 @@
           <p class="k">Sân chơi</p>
           <h3 style="max-width:9.5em">Chìa khóa để triển khai thành công.</h3>
           <p class="c">Làm tốt được lượt quay đổi tiền thật: <b>70 triệu</b> đồng thưởng sau 7 tuần. Giữ chuỗi ngày thì đi thi, có linh vật <b>EasyMy</b> đồng hành.</p>
+          <p class="c lk"><a href="kien-thuc/thuong-co-do-dem/">Đọc bài ›</a> <a href="https://youtu.be/b6kQ7hBZ66s" target="_blank" rel="noopener">Video một phút ›</a></p>
           <div class="ladder" aria-label="Chuỗi khoa bảng">
             <div><b>Tú Tài</b><span>10 ngày</span></div>
             <div><b>Cử Nhân</b><span>30 ngày</span></div>
             <div><b>Tiến Sĩ</b><span>50 ngày</span></div>
             <div><b>Trạng Nguyên</b><span>100 ngày</span></div>
           </div>
+        </div>
+
+        <div class="card s6 rv">
+          <p class="k">Xuất huỷ</p>
+          <h3>Mỗi món huỷ một ảnh.</h3>
+          <p class="c">Nhân viên lập phiếu trên điện thoại, chụp ảnh từng món. Quản lý duyệt khi ảnh ở ngay trước mắt. Phiếu tự lên KiotViet.</p>
+          <p class="c lk"><a href="kien-thuc/hang-huy-minh-bach/">Đọc bài ›</a> <a href="https://youtu.be/Ez_rJhGT77A" target="_blank" rel="noopener">Video một phút ›</a></p>
+        </div>
+        <div class="card s6 rv">
+          <p class="k">Nhập hàng</p>
+          <h3>AI đọc phiếu, chưa chắc thì hỏi đúng người.</h3>
+          <p class="c">Nhân viên đếm hàng và chụp phiếu. AI lập phiếu nhập, đối chiếu hoá đơn đỏ. Hàng về hôm nay, số lên hôm nay.</p>
+          <p class="c lk"><a href="kien-thuc/nhap-hang/">Đọc bài ›</a> <a href="https://youtu.be/D4UwOUd3u5s" target="_blank" rel="noopener">Video một phút ›</a></p>
         </div>
 
         <div class="card s12 rv">
@@ -438,49 +432,31 @@
           <div><b>9.529</b><span>lượt kiểm kê, 216.661 dòng hàng đếm tay</span></div>
           <div><b>1.185</b><span>lượt báo lỗi từ 152 nhân viên</span></div>
         </div>
+
+        <div class="card s12 rv">
+          <p class="k">Tôi tự xây thế nào</p>
+          <h3>Bốn quý. Hai người và AI.</h3>
+          <p class="c">Tôi trực tiếp làm, một bạn công nghệ lo hạ tầng, sao lưu, triển khai. Tôi vừa làm vừa học, và học từ chính AI.</p>
+          <p class="c lk"><a href="kien-thuc/hai-nguoi-va-ai/">Đọc bài ›</a></p>
+        </div>
+        <div class="card s12 strip rv">
+          <div><b>Quý 1</b><span>Làm quen AI: chấm công, phân ca, giao việc</span></div>
+          <div><b>Quý 2</b><span>Phần mềm xuống tới siêu thị</span></div>
+          <div><b>Quý 3</b><span>Nối sang bếp, kế toán, lương</span></div>
+          <div><b>Quý 4</b><span>Văn phòng: nhân viên giao việc cho AI, AI dùng phần mềm</span></div>
+        </div>
       </div>
       <p class="note">Số liệu theo bài “Sơ kết nửa năm nghiện AI” của tôi, năm 2026. Màn hình điện thoại là hình minh họa.</p>
     </div>
   </section>
 
   <div class="wrap">
-    <section class="sec">
-      <div class="head rv">
-        <p class="eyebrow">Kết quả</p>
-        <h2>Phần mềm chạy rồi thì được gì?</h2>
-      </div>
-      <div class="grid">
-        <div class="card s4 rv"><p class="k">Với quản lý</p><p class="big">+1 giờ</p><p class="c">mỗi ngày để chăm khách, chăm cửa hàng, mà vẫn điều hành trọn vẹn</p></div>
-        <div class="card s4 rv"><p class="k">Với nhân viên mới</p><p class="big">5,8 ngày</p><p class="c">là xong đầu việc đầu tiên. Thời gian hòa nhập <b>giảm 50%</b></p></div>
-        <div class="card ink s4 rv"><p class="k">Với người làm phần mềm</p><p class="big">Mỗi tuần</p><p class="c">Khi CEO chính là Dev, là BA, thì nhân viên sẽ là tester siêu hiệu quả. Tính năng mới ra đời gần như hằng tuần.</p></div>
-      </div>
-    </section>
-
-    <section class="mani rv" id="tu-duy">
-      <p><span>Retail is Detail.</span><span class="dim">Detail doesn’t scale.</span><span class="grad">AI does.</span></p>
-    </section>
-
-    <section class="sec">
-      <div class="head rv">
-        <p class="eyebrow">Tư duy</p>
-        <h2>Ba điều tôi mang về.</h2>
-        <p class="lead">Sau bốn quý tự xây phần mềm cùng AI cho chuỗi của mình.</p>
-      </div>
-      <div class="grid">
-        <div class="card s4 lesson rv"><p class="n">1</p><div><h3>Xây nền trước.</h3><p class="c">Bí mật của vibe code là phải xây nền móng: <b>an toàn</b> (phân quyền, nhật ký, sao lưu), <b>bền</b> (giám sát, chốt chặn tự động) và <b>dùng được</b> (trên điện thoại, giao diện thống nhất).</p></div></div>
-        <div class="card s4 lesson rv"><p class="n">2</p><div><h3>Việc nào, công cụ nấy.</h3><p class="c">Việc <b>lặp lại</b> thì làm thành app: kết quả giống nhau mọi lần, làm một lần dùng mãi. Việc <b>nhiều biến số</b> thì giao AI Agent.</p></div></div>
-        <div class="card ink s4 lesson rv"><p class="n">3</p><div><h3>Người giữ cửa duyệt.</h3><p class="c"><b>Quyền của app đến đâu, quyền của agent đến đấy.</b> AI đề xuất, phần mềm ghi lại, người quyết định.</p></div></div>
-      </div>
-      <div class="card flow rv"><span>Harness cầm nhịp</span><i>→</i><span>AI làm</span><i>→</i><span>Phần mềm ghi</span><i>→</i><span>Người duyệt</span></div>
-    </section>
-
     <section class="sec" id="chia-se">
       <div class="head rv">
-        <p class="eyebrow">Chia sẻ</p>
-        <h2>Nói và viết về những gì tôi đã trả giá để học.</h2>
+        <p class="eyebrow">Tham gia chia sẻ</p>
+        <h2>Chia sẻ ở các hội thảo về bán lẻ và AI.</h2>
         <p class="lead">Khoảng 3.500 người đang theo dõi tôi trên Facebook.</p>
       </div>
-      <p class="sub" style="margin-top:0">Buổi chia sẻ</p>
       <div class="grid">
         <div class="card ink s6 talk rv">
           <div><p class="k">09/12/2026 · Sắp diễn ra</p><h3>Hành trình đưa AI vào vận hành chuỗi siêu thị</h3><p class="c">Retail AI Day 2026 do KiotViet tổ chức. Bán lẻ thời chưa có AI, AI làm được gì qua bốn bài toán vận hành, và chuyện tự xây cùng AI: bốn quý, hai người và AI.</p></div>
@@ -499,26 +475,32 @@
           <div class="chips"><span>Cộng đồng bán lẻ</span><span>90 phút</span><span>Có hỏi đáp</span></div>
         </div>
       </div>
-      <p class="sub">Bài viết</p>
+    </section>
+
+    <section class="sec" id="kien-thuc">
+      <div class="head rv">
+        <p class="eyebrow">Kiến thức</p>
+        <h2>Những gì tôi đã trả giá để học.</h2>
+        <p class="lead">Mỗi bài một nỗi đau, một cách làm, và một bước để bạn bắt đầu.</p>
+      </div>
       <div class="grid">
         <a class="card post ink s12 rv" href="lang-nghe-khach-hang/"><div><p class="k">AI trong bán lẻ</p><h4>Lắng nghe khách hàng: quickwin AI đầu tiên, trong 2 ngày</h4><p class="c">Đã bao giờ bạn đọc xem nhân viên mình thật sự trả lời khách gì trên Zalo, Facebook chưa? Một skill nhỏ, báo cáo mỗi sáng.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/mot-buoc-chan/"><div><p class="k">Bắt đầu</p><h4>Một bước chân: vì sao tôi bắt đầu từ chấm công</h4><p class="c">Không đủ người giữ chuẩn, tôi bắt đầu từ việc nhỏ nhất.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/giao-viec/"><div><p class="k">Giao việc</p><h4>Quản lý không phải mắng. Nhân viên không bị mắng. Việc không bị rớt.</h4><p class="c">Minh bạch bắt đầu khi ai cũng thấy rõ việc của mình.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/nhap-hang/"><div><p class="k">Nhập hàng</p><h4>Nhập hàng: AI đọc phiếu, chưa chắc thì hỏi đúng người</h4><p class="c">Hàng về hôm nay, số lên hôm nay.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/hang-huy-minh-bach/"><div><p class="k">Xuất huỷ</p><h4>Hàng huỷ minh bạch: mỗi món một ảnh</h4><p class="c">Hàng huỷ là tiền. Muốn kiểm soát, từng món phải có bằng chứng.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/dat-hang/"><div><p class="k">Đặt hàng</p><h4>Đủ hàng bán, bớt hàng huỷ: AI đề xuất, người duyệt</h4><p class="c">Kinh nghiệm đặt hàng không nên chỉ nằm trong đầu một người.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/ton-kho-dung/"><div><p class="k">Hàng hoá</p><h4>Tồn kho đúng bắt đầu từ ghi nhận đúng, đủ, kịp thời</h4><p class="c">Đầu vào đúng thì đầu ra mới đúng.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/nen-tang-san-co/"><div><p class="k">Nền tảng</p><h4>Đứng trên nền tảng sẵn có, đừng viết lại phần mềm bán hàng</h4><p class="c">Dùng AI để giải nỗi đau của mình, không phải để làm lại thứ đã có.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s6 rv" href="kien-thuc/thuong-co-do-dem/"><div><p class="k">Động lực</p><h4>Thưởng có đo đếm: vòng quay và bảng vàng</h4><p class="c">Cùng một số tiền, thưởng có đo đếm thì nhân viên quý hơn hẳn.</p></div><p class="more">Đọc bài ›</p></a>
+        <a class="card post s12 rv" href="kien-thuc/hai-nguoi-va-ai/"><div><p class="k">Tự xây cùng AI</p><h4>Hai người và AI: tôi tự xây phần mềm thế nào</h4><p class="c">Tôi vừa làm vừa học, và học từ chính AI.</p></div><p class="more">Đọc bài ›</p></a>
+      </div>
+      <p class="sub">Trên Facebook</p>
+      <div class="grid">
         <a class="card post s6 rv" href="https://www.facebook.com/Hapt80" target="_blank" rel="noopener"><div><p class="k">Bán lẻ</p><h4>Quản lý tiền trong cửa hàng bán lẻ</h4><p class="c">Vì sao lãi trên sổ mà cuối năm không thấy tiền đâu, và việc đầu tiên phải làm.</p></div><p class="more">Đọc trên Facebook ›</p></a>
         <a class="card post s6 rv" href="https://www.facebook.com/Hapt80" target="_blank" rel="noopener"><div><p class="k">AI</p><h4>Năm 2026, tớ không biết sẽ đến đâu, nhưng tớ biết phải đi</h4><p class="c">Một làn sóng mới đang đến, mạnh hơn cả Google và ChatGPT. Không thể đứng yên cho sóng đánh.</p></div><p class="more">Đọc trên Facebook ›</p></a>
         <a class="card post s6 rv" href="https://www.facebook.com/Hapt80" target="_blank" rel="noopener"><div><p class="k">AI</p><h4>Khi chuyên gia AI không còn dùng ChatGPT nữa</h4><p class="c">AI agent là gì, giải thích bằng chuyện một CEO không tự gọi điện giao từng việc.</p></div><p class="more">Đọc trên Facebook ›</p></a>
         <a class="card post s6 rv" href="https://www.facebook.com/Hapt80" target="_blank" rel="noopener"><div><p class="k">AI trong bán lẻ</p><h4>Sơ kết nửa năm nghiện AI</h4><p class="c">Những con số sau nửa năm tự xây và vận hành một hệ thống ERP cho chuỗi siêu thị.</p></div><p class="more">Đọc trên Facebook ›</p></a>
-      </div>
-    </section>
-
-    <section class="sec" id="hanh-trinh">
-      <div class="head rv">
-        <p class="eyebrow">Hành trình</p>
-        <h2>Từ một cửa hàng nhỏ.</h2>
-      </div>
-      <div class="line rv">
-        <div><p class="k">Xuất phát</p><h4>Bách Khoa</h4><p class="c">Học Điện tử Viễn thông tại Đại học Bách Khoa Hà Nội.</p></div>
-        <div><p class="k">Khởi nghiệp</p><h4>Sevenfood</h4><p class="c">Cửa hàng thực phẩm sạch đầu tiên.</p></div>
-        <div><p class="k">Mở chuỗi</p><h4>Easymart</h4><p class="c">Chuyển sang siêu thị tiện ích dưới chân chung cư. Nay là 10 siêu thị.</p></div>
-        <div><p class="k">2026</p><h4>EasyERP</h4><p class="c">Làm quen với AI agent và tự xây hệ thống quản trị cho chuỗi.</p></div>
       </div>
     </section>
 
